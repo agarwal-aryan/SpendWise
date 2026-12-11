@@ -9,6 +9,7 @@ SpendWise is a responsive personal finance app built with the MERN stack. It hel
 - Create, edit, search, filter, sort, and delete income and expense transactions.
 - Set a monthly spending target and optional per-category limits; review utilization and past plans.
 - Update your profile name and change your password.
+- Create, edit, track, contribute to, and delete user-scoped savings goals.
 - Responsive landing, authentication, and private application pages.
 - User-scoped database operations, request validation, protected APIs, and security headers.
 
@@ -26,14 +27,14 @@ SpendWise/
 │   ├── src/
 │   │   ├── components/     # Shared layout, form, and protected route
 │   │   ├── context/        # Authentication and notifications
-│   │   ├── pages/          # Landing, auth, dashboard, transactions, budgets, profile
+│   │   ├── pages/          # Landing, auth, dashboard, transactions, budgets, goals, profile
 │   │   ├── services/       # Axios API client
 │   │   └── utils/          # Currency, date, and category helpers
 │   └── package.json
 ├── server/
 │   ├── controllers/        # API business logic
 │   ├── middleware/         # Authentication and error handling
-│   ├── models/             # User, transaction, and budget schemas
+│   ├── models/             # User, transaction, budget, and savings goal schemas
 │   ├── routes/              # REST API routes
 │   └── server.js
 └── README.md
@@ -123,6 +124,12 @@ application/json`. Errors return a JSON object with a `message`.
 | `POST` | `/api/budgets` | Create or save a monthly budget |
 | `PUT` | `/api/budgets/:id` | Update a budget |
 | `DELETE` | `/api/budgets/:id` | Delete a budget |
+| `GET` | `/api/goals` | List the signed-in user's savings goals |
+| `POST` | `/api/goals` | Create a savings goal |
+| `GET` | `/api/goals/:id` | Read a goal and its contribution history |
+| `PUT` | `/api/goals/:id` | Update goal details |
+| `DELETE` | `/api/goals/:id` | Delete a goal and its contribution history |
+| `POST` | `/api/goals/:id/contributions` | Add a contribution; requires a UUID `Idempotency-Key` header |
 | `GET` | `/api/users/profile` | Read profile details |
 | `PUT` | `/api/users/profile` | Update profile name |
 | `PUT` | `/api/users/change-password` | Change password (`currentPassword`, `newPassword`) |
@@ -131,6 +138,11 @@ Transactions use `title`, positive `amount`, `type` (`income` or `expense`),
 type-appropriate `category`, `date`, and optional `description` and
 `paymentMethod`. A budget uses `month` (1–12), `year`, `totalBudget`, and an
 optional `categoryBudgets` array of `{ "category": "Food", "limit": 400 }`.
+Savings goals use `title`, positive `targetAmount`, date-only `targetDate`, and
+an optional `description`. Contributions use `{ "amount": 500 }` and a unique
+UUID in the `Idempotency-Key` header per goal. Reusing the same key and amount
+is safe; reusing it with a different amount returns `409 Conflict`. Savings
+goals and contributions do not create or alter transactions, balances, or budgets.
 
 ## Deployment
 

@@ -29,17 +29,30 @@ import api, { getErrorMessage } from "../services/api.js";
 import { currency, formatDate } from "../utils/format.js";
 
 const palette = [
-  "var(--blue)",
-  "var(--green)",
-  "#f4aa43",
-  "#8b7cf6",
-  "#ed7c92",
-  "#49b4c5",
-  "#fc8b55",
-  "#7594a6",
-  "#b6a17e",
+  "var(--color-navy)",
+  "var(--color-coral)",
+  "var(--navy-muted)",
+  "var(--coral-deep)",
+  "var(--navy-soft)",
+  "var(--color-coral)",
+  "var(--color-navy)",
+  "var(--coral-deep)",
+  "var(--navy-muted)",
 ];
 const moneyTooltip = (value) => currency(value);
+const chartTooltipStyle = {
+  backgroundColor: "var(--color-cream)",
+  border: "1px solid var(--color-navy)",
+  borderRadius: 6,
+  color: "var(--color-navy)",
+  fontSize: 12,
+  boxShadow: "0 2px 8px color-mix(in srgb, var(--color-navy) 12%, transparent)",
+};
+const chartTooltipItemStyle = { color: "var(--color-navy)" };
+const chartTooltipLabelStyle = {
+  color: "var(--color-navy)",
+  fontWeight: 600,
+};
 
 function Card({ icon: Icon, label, value, note, tone }) {
   return (
@@ -194,34 +207,32 @@ export default function Dashboard() {
                   margin={{ top: 8, right: 4, left: -18, bottom: 0 }}
                   barGap={5}
                 >
-                  <CartesianGrid stroke="#edf0f5" vertical={false} />
+                  <CartesianGrid stroke="var(--navy-faint)" vertical={false} />
                   <XAxis
                     dataKey="month"
                     axisLine={false}
                     tickLine={false}
-                    tick={{ fill: "#8b95a7", fontSize: 11 }}
+                    tick={{ fill: "var(--color-navy)", fontSize: 11 }}
                     dy={9}
                   />
                   <YAxis
                     axisLine={false}
                     tickLine={false}
-                    tick={{ fill: "#8b95a7", fontSize: 10 }}
+                    tick={{ fill: "var(--color-navy)", fontSize: 11 }}
                     tickFormatter={(value) =>
                       `₹${value >= 1000 ? `${value / 1000}k` : value}`
                     }
                   />
                   <Tooltip
                     formatter={moneyTooltip}
-                    contentStyle={{
-                      border: "1px solid #e8ebf0",
-                      borderRadius: 10,
-                      fontSize: 12,
-                    }}
+                    contentStyle={chartTooltipStyle}
+                    itemStyle={chartTooltipItemStyle}
+                    labelStyle={chartTooltipLabelStyle}
                   />
                   <Bar
                     dataKey="income"
                     name="Income"
-                    fill="var(--green)"
+                    fill="var(--color-navy)"
                     radius={[5, 5, 0, 0]}
                     maxBarSize={28}
                   />
@@ -280,11 +291,9 @@ export default function Dashboard() {
                     </Pie>
                     <Tooltip
                       formatter={moneyTooltip}
-                      contentStyle={{
-                        borderRadius: 10,
-                        border: "1px solid #e8ebf0",
-                        fontSize: 12,
-                      }}
+                      contentStyle={chartTooltipStyle}
+                      itemStyle={chartTooltipItemStyle}
+                      labelStyle={chartTooltipLabelStyle}
                     />
                   </PieChart>
                 </ResponsiveContainer>
@@ -338,46 +347,44 @@ export default function Dashboard() {
                   data={monthly}
                   margin={{ top: 12, right: 8, left: -18, bottom: 0 }}
                 >
-                  <CartesianGrid stroke="#edf0f5" vertical={false} />
+                  <CartesianGrid stroke="var(--navy-faint)" vertical={false} />
                   <XAxis
                     dataKey="month"
                     axisLine={false}
                     tickLine={false}
-                    tick={{ fill: "#8b95a7", fontSize: 11 }}
+                    tick={{ fill: "var(--color-navy)", fontSize: 11 }}
                     dy={9}
                   />
                   <YAxis
                     axisLine={false}
                     tickLine={false}
-                    tick={{ fill: "#8b95a7", fontSize: 10 }}
+                    tick={{ fill: "var(--color-navy)", fontSize: 11 }}
                     tickFormatter={(value) =>
                       `₹${value >= 1000 ? `${value / 1000}k` : value}`
                     }
                   />
                   <Tooltip
                     formatter={moneyTooltip}
-                    contentStyle={{
-                      border: "1px solid #e8ebf0",
-                      borderRadius: 10,
-                      fontSize: 12,
-                    }}
+                    contentStyle={chartTooltipStyle}
+                    itemStyle={chartTooltipItemStyle}
+                    labelStyle={chartTooltipLabelStyle}
                   />
                   <Line
                     type="monotone"
                     dataKey="income"
                     name="Income"
-                    stroke="var(--green)"
+                    stroke="var(--color-navy)"
                     strokeWidth={2.5}
-                    dot={{ r: 3, fill: "var(--green)", strokeWidth: 0 }}
+                    dot={{ r: 3, fill: "var(--color-navy)", strokeWidth: 0 }}
                     activeDot={{ r: 5 }}
                   />
                   <Line
                     type="monotone"
                     dataKey="expenses"
                     name="Expenses"
-                    stroke="var(--coral)"
+                    stroke="var(--color-coral)"
                     strokeWidth={2.5}
-                    dot={{ r: 3, fill: "var(--coral)", strokeWidth: 0 }}
+                    dot={{ r: 3, fill: "var(--color-coral)", strokeWidth: 0 }}
                     activeDot={{ r: 5 }}
                   />
                 </LineChart>

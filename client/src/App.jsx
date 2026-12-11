@@ -9,6 +9,7 @@ const AuthPage = lazy(() => import('./pages/AuthPage.jsx'));
 const Dashboard = lazy(() => import('./pages/Dashboard.jsx'));
 const Transactions = lazy(() => import('./pages/Transactions.jsx'));
 const Budgets = lazy(() => import('./pages/Budgets.jsx'));
+const SavingsGoals = lazy(() => import('./pages/SavingsGoals.jsx'));
 const Profile = lazy(() => import('./pages/Profile.jsx'));
 
 export default function App() {
@@ -24,6 +25,7 @@ export default function App() {
             <Route index element={<Dashboard />} />
             <Route path="transactions" element={<Transactions />} />
             <Route path="budgets" element={<Budgets />} />
+            <Route path="goals" element={<SavingsGoals />} />
             <Route path="profile" element={<Profile />} />
           </Route>
         </Route>

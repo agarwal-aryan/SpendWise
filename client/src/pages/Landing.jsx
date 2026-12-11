@@ -108,6 +108,7 @@ export default function Landing() {
                 </div>
                 <span className="preview-avatar">A</span>
               </div>
+              <span className="preview-sample-label">ILLUSTRATIVE SAMPLE DATA</span>
               <div className="preview-greeting">
                 <div>
                   <small>MONDAY, OCTOBER 19</small>
@@ -135,33 +136,9 @@ export default function Landing() {
                       <path
                         d="M0 43 C18 38 22 42 39 29 S64 38 82 22 S103 31 126 19 S148 33 170 17 S192 25 209 13 S235 19 251 8 S267 15 280 3"
                         fill="none"
-                        stroke="#61D7A4"
-                        strokeWidth="2.5"
+                        stroke="var(--color-coral)"
+                        strokeWidth="2"
                       />
-                      <path
-                        d="M0 43 C18 38 22 42 39 29 S64 38 82 22 S103 31 126 19 S148 33 170 17 S192 25 209 13 S235 19 251 8 S267 15 280 3 L280 56 L0 56Z"
-                        fill="url(#chartFill)"
-                      />
-                      <defs>
-                        <linearGradient
-                          id="chartFill"
-                          x1="0"
-                          x2="0"
-                          y1="0"
-                          y2="1"
-                        >
-                          <stop
-                            offset="0"
-                            stopColor="#61D7A4"
-                            stopOpacity=".22"
-                          />
-                          <stop
-                            offset="1"
-                            stopColor="#61D7A4"
-                            stopOpacity="0"
-                          />
-                        </linearGradient>
-                      </defs>
                     </svg>
                   </div>
                 </div>

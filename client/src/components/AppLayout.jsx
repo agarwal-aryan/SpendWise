@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { NavLink, Outlet, useLocation, useNavigate } from 'react-router-dom';
 import {
   ArrowDownLeft, ArrowLeftRight, ArrowUpRight, BarChart3, CircleHelp,
-  LayoutDashboard, LogOut, Menu, Settings, Wallet, X,
+  LayoutDashboard, LogOut, Menu, Settings, Target, Wallet, X,
 } from 'lucide-react';
 import { useAuth } from '../context/AuthContext.jsx';
 
@@ -10,6 +10,7 @@ const navigation = [
   { to: '/app', label: 'Overview', icon: LayoutDashboard, end: true },
   { to: '/app/transactions', label: 'Transactions', icon: ArrowLeftRight },
   { to: '/app/budgets', label: 'Budgets', icon: Wallet },
+  { to: '/app/goals', label: 'Savings Goals', icon: Target },
   { to: '/app/profile', label: 'Settings', icon: Settings },
 ];
 
