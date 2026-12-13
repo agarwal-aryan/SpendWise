@@ -1,6 +1,5 @@
 import { useEffect, useState } from 'react';
 import { ArrowRight, KeyRound, LogOut, Mail, ShieldCheck, UserRound } from 'lucide-react';
-import { useNavigate } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext.jsx';
 import { useToast } from '../context/ToastContext.jsx';
 import api, { getErrorMessage } from '../services/api.js';
@@ -15,7 +14,6 @@ export default function Profile() {
   const [createdAt, setCreatedAt] = useState('');
   const [error, setError] = useState('');
   const toast = useToast();
-  const navigate = useNavigate();
 
   useEffect(() => {
     api.get('/users/profile')
@@ -63,7 +61,7 @@ export default function Profile() {
 
   function signOut() {
     logout();
-    navigate('/');
+    window.location.replace('/');
   }
 
   return (

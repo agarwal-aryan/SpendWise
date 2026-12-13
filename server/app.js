@@ -26,6 +26,14 @@ app.use(express.json({ limit: '20kb' }));
 app.use('/api/auth', rateLimit({ windowMs: 15 * 60 * 1000, limit: 100 }));
 
 app.get('/api/health', (_req, res) => res.json({ status: 'ok' }));
+app.get('/api', (_req, res) => res.json({
+  name: 'SpendWise API',
+  health: '/api/health',
+}));
+app.get('/', (_req, res) => res.json({
+  name: 'SpendWise API',
+  health: '/api/health',
+}));
 app.use('/api/auth', authRoutes);
 app.use('/api/transactions', transactionRoutes);
 app.use('/api/dashboard', dashboardRoutes);

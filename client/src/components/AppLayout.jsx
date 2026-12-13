@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { NavLink, Outlet, useLocation, useNavigate } from 'react-router-dom';
+import { NavLink, Outlet, useLocation } from 'react-router-dom';
 import {
   ArrowDownLeft, ArrowLeftRight, ArrowUpRight, BarChart3, CircleHelp,
   LayoutDashboard, LogOut, Menu, Settings, Target, Wallet, X,
@@ -16,7 +16,6 @@ const navigation = [
 
 function Sidebar({ closeMenu }) {
   const { user, logout } = useAuth();
-  const navigate = useNavigate();
   return (
     <aside className="sidebar">
       <NavLink className="brand sidebar-brand" to="/app" onClick={closeMenu}>
@@ -33,7 +32,7 @@ function Sidebar({ closeMenu }) {
       </nav>
       <div className="sidebar-bottom">
         <div className="sidebar-help"><CircleHelp size={18} /><div><strong>Need a hand?</strong><span>Your money journey, made simple.</span></div></div>
-        <button className="profile-chip" onClick={() => { logout(); navigate('/'); }}>
+        <button className="profile-chip" onClick={() => { logout(); window.location.replace('/'); }}>
           <span className="avatar">{user?.name?.slice(0, 1).toUpperCase() || 'U'}</span>
           <span className="profile-copy"><strong>{user?.name || 'Your account'}</strong><small>{user?.email}</small></span>
           <LogOut size={17} className="logout-icon" />
